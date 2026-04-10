@@ -34,7 +34,7 @@ A Flask application with:
 
 ---
 
-## Data Models
+<!-- ## Data Models
 
 ### Task
 
@@ -59,12 +59,12 @@ A Flask application with:
 
 **Relationship:** A Category has many Tasks. A Task belongs to one Category (optional).
 
----
+--- -->
 
 ## API Specification
 
 ### Task Endpoints
-
+<!-- 
 #### GET /tasks
 
 Returns a list of all tasks.
@@ -93,15 +93,15 @@ Returns a list of all tasks.
         }
     ]
 }
-```
-
+``` -->
+<!-- 
 **Example with filter:**
 ```
 GET /tasks?completed=false
 ```
 
----
-
+--- -->
+<!-- 
 #### GET /tasks/:id
 
 Returns a single task with its category information.
@@ -113,9 +113,9 @@ Returns a single task with its category information.
 {
     "error": "Task not found"
 }
-```
+``` -->
 
----
+<!-- ---
 
 #### POST /tasks
 
@@ -164,9 +164,9 @@ Creates a new task with validation.
 - `due_date`: Optional, must be valid ISO 8601 format
 - `category_id`: Optional, must reference an existing category
 
----
+--- -->
 
-#### PUT /tasks/:id
+<!-- #### PUT /tasks/:id
 
 Updates an existing task with validation.
 
@@ -183,8 +183,8 @@ Updates an existing task with validation.
 
 **Response (validation error):** `400 Bad Request`
 
----
-
+--- -->
+<!-- 
 #### DELETE /tasks/:id
 
 Deletes a task.
@@ -198,8 +198,8 @@ Deletes a task.
 
 **Response (not found):** `404 Not Found`
 
----
-
+--- -->
+<!-- 
 ### Category Endpoints
 
 #### GET /categories
@@ -306,9 +306,9 @@ Deletes a category. **Cannot delete a category that has tasks.**
 
 **Response (not found):** `404 Not Found`
 
----
+--- -->
 
-## Background Task: Due Date Notifications
+<!-- ## Background Task: Due Date Notifications
 
 When a task is created with a `due_date` that is **within 24 hours** of the current time, your application should queue a background job.
 
@@ -329,7 +329,7 @@ The background job should:
 **When NOT to queue:**
 - Task has no `due_date`
 - `due_date` is more than 24 hours away
-- `due_date` is in the past
+- `due_date` is in the past -->
 
 ---
 
