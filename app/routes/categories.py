@@ -58,9 +58,9 @@ class Category(MethodView):
         if not cat:
             #abort(404, message="Category not found")
             return jsonify({"error": "Category not found"}), 404
+        cat_dict["tasks"] = []
         if cat.tasks:
             cat_dict = cat.to_dict()
-            cat_dict["tasks"] = []
             for t in cat.tasks:
                 t_dict = t.to_dict()
                 appended_task = {

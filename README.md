@@ -34,7 +34,7 @@ A Flask application with:
 
 ---
 
-<!-- ## Data Models
+## Data Models
 
 ### Task
 
@@ -59,12 +59,12 @@ A Flask application with:
 
 **Relationship:** A Category has many Tasks. A Task belongs to one Category (optional).
 
---- -->
+---
 
 ## API Specification
 
 ### Task Endpoints
-<!-- 
+
 #### GET /tasks
 
 Returns a list of all tasks.
@@ -329,7 +329,7 @@ The background job should:
 **When NOT to queue:**
 - Task has no `due_date`
 - `due_date` is more than 24 hours away
-- `due_date` is in the past -->
+- `due_date` is in the past
 
 ---
 

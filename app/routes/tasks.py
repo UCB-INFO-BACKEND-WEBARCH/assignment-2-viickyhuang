@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from rq import Queue
 from redis import Redis
 from app.jobs import send_due_date_notification
+from marshmallow import ValidationError
 
 #Blueprint("items", __name__, description="Operations on items")
 tasks_blp = Blueprint("tasks", __name__, description="Operations on tasks")
@@ -39,11 +40,17 @@ class TaskList(MethodView):
 
         return jsonify({"tasks": task_dicts}), 200
     
-    @tasks_blp.arguments(TaskCreateSchema)
+    #@tasks_blp.arguments(TaskCreateSchema)
     @tasks_blp.response(201, TaskSchema)
-    def post(self, task_data):
+    def post(self):
         """Creates a new task."""
-        new_task = TaskModel(**task_data)
+        schema = TaskCreateSchema()
+
+        try:
+            data = schema.load(request.get_json())
+        except ValidationError as err:
+            return jsonify({"errors": err.messages}), 400
+        new_task = TaskModel(**data)
         db.session.add(new_task)
         db.session.commit()
 
@@ -76,6 +83,7 @@ class Task(MethodView):
             return jsonify(task_dict), 200
         
         return jsonify(task.to_dict()), 200
+        #return task, 200
     
     @tasks_blp.arguments(TaskUpdateSchema)
     @tasks_blp.response(200, TaskSchema)
