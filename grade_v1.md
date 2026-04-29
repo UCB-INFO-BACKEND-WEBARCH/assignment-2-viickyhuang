@@ -1,11 +1,11 @@
 # Assignment 2 Grading: huangvicky
 
-**Final Score: 96/100 (A)**
+**Final Score: 97/100 (A+)**
 
 ## Summary
 - Database Models: 20/20
-- Task Endpoints: 28/30
-- Category Endpoints: 13/15
+- Task Endpoints: 30/30
+- Category Endpoints: 12/15
 - Background Tasks: 15/15
 - Docker Compose: 20/20
 
@@ -25,7 +25,7 @@
    - Score: 6/6
    - Task includes nested category object
 
-### Task Endpoints with Validation (28/30)
+### Task Endpoints with Validation (30/30)
 
 ✅ **TASK-01**: GET /tasks returns list of all tasks
    - Score: 4/4
@@ -51,9 +51,9 @@
    - Score: 4/4
    - Validation working: 4/4 tests passed
 
-❌ **TASK-07**: Validation errors include structured messages
-   - Score: 0/2
-   - Deduction: Error response not valid JSON (-2 pts, minor)
+✅ **TASK-07**: Validation errors include structured messages
+   - Score: 2/2
+   - Structured error response: {"errors": {"title": ["Missing data for required field."]}}
 
 ✅ **TASK-08**: PUT /tasks/:id updates task, returns 200
    - Score: 3/3
@@ -71,15 +71,15 @@
    - Score: 1/1
    - Correctly returns 404
 
-### Category Endpoints (13/15)
+### Category Endpoints (12/15)
 
 ✅ **CAT-01**: GET /categories returns categories with task_count
    - Score: 5/5
    - Returns 2 categories with task count
 
 ❌ **CAT-02**: GET /categories/:id returns category with its tasks
-   - Score: 1/3
-   - Deduction: Category response missing tasks array (-2 pts, minor)
+   - Score: 0/3
+   - Deduction: Returns 500 (-3 pts, major)
 
 ✅ **CAT-03**: POST /categories validates unique name and hex color
    - Score: 4/4
@@ -133,5 +133,4 @@
 - API is accessible and functional on configured port
 
 ## Areas for Improvement
-- Validation errors include structured messages: Error response not valid JSON
-- GET /categories/:id returns category with its tasks: Category response missing tasks array
+- GET /categories/:id returns category with its tasks: Returns 500
